@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Project - <%= project.title %></title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <%- include('partials/navbar', { page: '' }) %>
+  <div class="container mx-auto p-4 max-w-2xl">
+    <div class="hero bg-base-200 rounded-lg p-6 my-6">
+      <div class="hero-content text-center">
+        <div>
+          <h1 class="text-4xl font-bold">Edit Project: <%= project.title %></h1>
+        </div>
+      </div>
+    </div>
+
+    <form method="POST" action="/solutions/editProject" class="space-y-4">
+      <input type="hidden" name="id" value="<%= project.id %>" />
+
+      <div class="form-control">
+        <label class="label"><span class="label-text">Title</span></label>
+        <input type="text" name="title" value="<%= project.title %>" required class="input input-bordered w-full" />
+      </div>
+
+      <div class="form-control">
+        <label class="label"><span class="label-text">Feature Image URL</span></label>
+        <input type="url" name="feature_img_url" value="<%= project.feature_img_url %>" required class="input input-bordered w-full" />
+      </div>
+
+      <div class="form-control">
+        <label class="label"><span class="label-text">Sector</span></label>
+        <select name="sector_id" required class="select select-bordered w-full">
+          <option value="1" <%= (project.sector_id == 1) ? "selected" : "" %>>Electricity</option>
+          <option value="2" <%= (project.sector_id == 2) ? "selected" : "" %>>Industry, Materials &amp; Waste</option>
+          <option value="3" <%= (project.sector_id == 3) ? "selected" : "" %>>Transportation</option>
+          <option value="4" <%= (project.sector_id == 4) ? "selected" : "" %>>Food Agriculture, Land &amp; Ocean (FALO)</option>
+          <option value="5" <%= (project.sector_id == 5) ? "selected" : "" %>>ALO &amp; Nature-Based Carbon Removal</option>
+          <option value="6" <%= (project.sector_id == 6) ? "selected" : "" %>>Nature Based Carbon Removal</option>
+        </select>
+      </div>
+
+      <div class="form-control">
+        <label class="label"><span class="label-text">Intro Short</span></label>
+        <textarea name="intro_short" required class="textarea textarea-bordered w-full"><%= project.intro_short %></textarea>
+      </div>
+
+      <div class="form-control">
+        <label class="label"><span class="label-text">Summary Short</span></label>
+        <textarea name="summary_short" required class="textarea textarea-bordered w-full"><%= project.summary_short %></textarea>
+      </div>
+
+      <div class="form-control">
+        <label class="label"><span class="label-text">Impact</span></label>
+        <textarea name="impact" required class="textarea textarea-bordered w-full"><%= project.impact %></textarea>
+      </div>
+
+      <div class="form-control">
+        <label class="label"><span class="label-text">Original Source URL</span></label>
+        <input type="url" name="original_source_url" value="<%= project.original_source_url %>" required class="input input-bordered w-full" />
+      </div>
+
+      <div class="pt-4 flex gap-4 justify-end">
+        <button type="submit" class="btn btn-primary">Update Project</button>
+        <a href="/solutions/deleteProject/<%= project.id %>" class="btn btn-error">Delete Project</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

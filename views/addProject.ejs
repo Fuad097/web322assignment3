@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Project - Climate Solutions</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <%- include('partials/navbar', { page: '/solutions/addProject' }) %>
+  <div class="container mx-auto p-4 max-w-2xl">
+    <div class="hero bg-base-200 rounded-lg p-6 my-6">
+      <div class="hero-content text-center">
+        <div>
+          <h1 class="text-4xl font-bold">Add Project</h1>
+          <p class="py-2">Use the form below to add a new climate solution project.</p>
+        </div>
+      </div>
+    </div>
+
+    <form method="POST" action="/solutions/addProject" class="space-y-4">
+      <div class="form-control">
+        <label class="label"><span class="label-text">Title</span></label>
+        <input type="text" name="title" required class="input input-bordered w-full" />
+      </div>
+
+      <div class="form-control">
+        <label class="label"><span class="label-text">Feature Image URL</span></label>
+        <input type="url" name="feature_img_url" required class="input input-bordered w-full" />
+      </div>
+
+      <div class="form-control">
+        <label class="label"><span class="label-text">Sector</span></label>
+        <select name="sector_id" required class="select select-bordered w-full">
+          <option value="1">Electricity</option>
+          <option value="2">Industry, Materials &amp; Waste</option>
+          <option value="3">Transportation</option>
+          <option value="4">Food Agriculture, Land &amp; Ocean (FALO)</option>
+          <option value="5">ALO &amp; Nature-Based Carbon Removal</option>
+          <option value="6">Nature Based Carbon Removal</option>
+        </select>
+      </div>
+
+      <div class="form-control">
+        <label class="label"><span class="label-text">Intro Short</span></label>
+        <textarea name="intro_short" required class="textarea textarea-bordered w-full"></textarea>
+      </div>
+
+      <div class="form-control">
+        <label class="label"><span class="label-text">Summary Short</span></label>
+        <textarea name="summary_short" required class="textarea textarea-bordered w-full"></textarea>
+      </div>
+
+      <div class="form-control">
+        <label class="label"><span class="label-text">Impact</span></label>
+        <textarea name="impact" required class="textarea textarea-bordered w-full"></textarea>
+      </div>
+
+      <div class="form-control">
+        <label class="label"><span class="label-text">Original Source URL</span></label>
+        <input type="url" name="original_source_url" required class="input input-bordered w-full" />
+      </div>
+
+      <div class="pt-4">
+        <button type="submit" class="btn btn-primary w-full">Add Project</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

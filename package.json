@@ -1,0 +1,19 @@
+{
+  "name": "web322-assignment3",
+  "version": "1.0.0",
+  "description": "WEB322 Assignment 3 - Climate Solutions with Postgres, Sequelize, and Client Sessions",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "tw:build": "tailwindcss -i ./public/css/tailwind.css -o ./public/css/main.css"
+  },
+  "dependencies": {
+    "client-sessions": "^0.8.0",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "pg": "^8.11.5",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.0"
+  }
+}

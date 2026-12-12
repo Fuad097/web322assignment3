@@ -1,0 +1,29 @@
+<div class="navbar bg-base-100 shadow-sm">
+  <div class="flex-1">
+    <a class="btn btn-ghost text-xl" href="/">Climate Solutions</a>
+  </div>
+  <div class="flex-none">
+    <ul class="menu menu-horizontal px-1">
+      <li><a class="<%= (page == '/about') ? 'active' : '' %>" href="/about">About</a></li>
+      <li>
+        <details>
+          <summary>Sector</summary>
+          <ul class="p-2 bg-base-100 rounded-t-none right-0 z-10 w-64">
+            <li><a href="/solutions/projects?sector=Electricity">Electricity</a></li>
+            <li><a href="/solutions/projects?sector=Industry">Industry, Materials &amp; Waste</a></li>
+            <li><a href="/solutions/projects?sector=Transportation">Transportation</a></li>
+            <li><a href="/solutions/projects?sector=Food">Food Agriculture, Land &amp; Ocean</a></li>
+            <li><a href="/solutions/projects?sector=ALO">ALO &amp; Nature-Based Carbon Removal</a></li>
+            <li><a href="/solutions/projects?sector=Nature">Nature Based Carbon Removal</a></li>
+            <li class="border-t border-gray-500 mt-2 pt-2"><a href="/solutions/projects">View All</a></li>
+          </ul>
+        </details>
+      </li>
+      <% if (session.user) { %>
+        <li><a href="/logout">Log Out (<%= session.user.userName %>)</a></li>
+      <% } else { %>
+        <li><a class="<%= (page == '/login') ? 'active' : '' %>" href="/login">Log In</a></li>
+      <% } %>
+    </ul>
+  </div>
+</div>
